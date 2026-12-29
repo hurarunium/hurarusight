@@ -37,20 +37,20 @@ const works = defineCollection({
     tags: z.array(z.string()).default([]),
     // GitHub・公開先・関連記事など。あるものだけ書く
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
-    // 一覧のカードと詳細ページの上に出す画像(省略可)。記事リポの images/works/<名前>/ に置き、/article-images/works/<名前>/<画像> で書く
+    // 一覧のカードと詳細ページの上に出す画像(省略可)。content/images/works/<名前>/ に置き、/article-images/works/<名前>/<画像> で書く
     image: z.string().nullish(),
     // 記事と同じ意味(draft: 本番に出さない / unlisted: 一覧とサイトマップに出さない / published: 公開)
     status: z.enum(['draft', 'unlisted', 'published']).default('draft'),
   }),
 });
 
-// 自己紹介(About。記事リポ直下の about.md の1つだけ。無ければ /about/ とメニューを出さない)
+// 自己紹介(About。content/ 直下の about.md の1つだけ。無ければ /about/ とメニューを出さない)
 const about = defineCollection({
   loader: glob({ pattern: 'about.md', base: articlesRoot }),
   schema: z.object({
     // 肩書き(省略可)
     role: z.string().nullish(),
-    // 写真(省略可)。記事リポの images/about/ に置き、/article-images/about/<画像> で書く
+    // 写真(省略可)。content/images/about/ に置き、/article-images/about/<画像> で書く
     photo: z.string().nullish(),
     // 使える言語・ツール。note は短い説明(省略可)
     skills: z
