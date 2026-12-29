@@ -23,6 +23,5 @@ Thumbs.db
 .idea/
 *.swp
 
-# 記事リポジトリから取得するもの
-.articles/
+# content/images/ からコピーして作るもの
 public/article-images/

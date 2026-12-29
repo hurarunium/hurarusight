@@ -1,4 +1,4 @@
-// 記事リポジトリの images/ を、公開フォルダ public/article-images/ へコピーする
+// content/images/ を、公開フォルダ public/article-images/ へコピーする
 // 記事からは /article-images/<記事名>/<画像> で参照する
 import { cpSync, existsSync, rmSync } from 'node:fs';
 import { articlesRoot } from '../src/utils/articlesDir.js';
